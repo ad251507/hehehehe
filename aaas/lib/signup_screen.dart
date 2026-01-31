@@ -21,12 +21,15 @@ class _SignupScreenState extends State<SignupScreen> {
         password: passwordController.text,
       );
 
+      // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Signup successful")),
       );
 
+      // ignore: use_build_context_synchronously
       Navigator.pushReplacementNamed(context, '/login');
     } catch (error) {
+      // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(error.toString())),
       );

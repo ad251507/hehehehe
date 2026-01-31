@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
+import 'image_preview_screen.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -54,12 +58,35 @@ class HomeScreen extends StatelessWidget {
 
             /// BUTTONS
             _homeButton(
-              icon: Icons.camera_alt,
-              title: "Capture Image",
-              subtitle: "Take a photo of board or notes",
-              onTap: () {
-                // STEP 6 will be here
-              },
+  icon: Icons.camera_alt,
+  title: "Capture Image",
+  subtitle: "Take a photo of board or notes",
+  
+
+              onTap: () async {
+  final ImagePicker picker = ImagePicker();
+
+  final XFile? photo = await picker.pickImage(
+    source: ImageSource.camera,
+    imageQuality: 80,
+  );
+
+  if (photo == null) {
+    // User cancelled camera
+    return;
+  }
+
+  final File imageFile = File(photo.path);
+
+  Navigator.push(
+    // ignore: use_build_context_synchronously
+    context,
+    MaterialPageRoute(
+      builder: (context) => ImagePreviewScreen(imageFile: imageFile),
+    ),
+  );
+},
+
             ),
 
             const SizedBox(height: 16),
